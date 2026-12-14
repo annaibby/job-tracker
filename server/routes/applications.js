@@ -3,13 +3,16 @@ const Application = require('../models/Application');
 
 const router = express.Router();
 
+// Escape special regex characters so user input is matched literally
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // GET /api/applications?status=Applied&search=google
 router.get('/', async (req, res, next) => {
   try {
     const filter = {};
     if (req.query.status) filter.status = req.query.status;
     if (req.query.search) {
-      filter.company = { $regex: req.query.search, $options: 'i' };
+      filter.company = { $regex: escapeRegex(String(req.query.search)), $options: 'i' };
     }
     const apps = await Application.find(filter).sort({ createdAt: -1 });
     res.json(apps);
