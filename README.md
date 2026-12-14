@@ -85,14 +85,13 @@ Then open http://localhost:5173.
 
 ## Code0 AI Development Experience
 
-I used the Code0 VS Code extension during development for:
+I used the Code0 VS Code extension (connected through OpenRouter) to review and explain parts of the project. Each activity is recorded in detail in [CODE0_LOG.md](./CODE0_LOG.md):
 
-1. **Schema design:** asked it to explain Mongoose validation rules for `Application.js`. Verified by testing the POST route with a missing company field (returned 400).
-2. **Routes:** used it to draft the CRUD routes in `applications.js`. Read each handler and tested them with PowerShell requests.
-3. **Debugging:** used it to diagnose the Vite "multiple default exports" error caused by a duplicate paste. Fixed by replacing the whole file.
-4. **Filter feature:** used it to add query-based filtering. Verified by searching by company and by status.
-5. **Frontend state:** used it to explain React `useEffect` and state updates. Verified by checking the list refreshes after add, update, and delete.
+1. **Schema explanation:** asked Code0 to explain the validation in `Application.js`, and checked each rule against the file.
+2. **Route review:** asked Code0 to review `applications.js` for error handling gaps. I verified its claims against `server.js` and `applications.js`, rejected the incorrect ones, and added an escaped regex for the search input.
+3. **Frontend explanation:** asked Code0 how `useEffect` and `loadApps` work in `App.jsx`, and confirmed the answer matched the code.
 
+The app itself was written by me, and I used Code0 for explanations and review rather than generating the code.
 
 ## Known Limitations
 
